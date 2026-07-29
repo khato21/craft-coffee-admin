@@ -1,0 +1,65 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 18px;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- PRIMARY ---------- */
+
+.primary {
+  background-color: #6f4e37;
+}
+
+.primary:hover {
+  background-color: #5b3f2a;
+}
+
+/* ---------- EDIT ---------- */
+
+.info {
+  background-color: #9c6b4f;
+}
+
+.info:hover {
+  background-color: #865742;
+}
+
+/* ---------- DELETE ---------- */
+
+.danger {
+  background-color: #853b47;
+}
+
+.danger:hover {
+  background-color: #71323d;
+}

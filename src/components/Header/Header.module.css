@@ -1,0 +1,27 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 28px 48px;
+
+  background: #d6bea8;
+
+  border-bottom: 1px solid #cbb29a;
+}
+
+.header h1 {
+  margin: 0;
+
+  margin-left: 180px;
+
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+
+  color: #35281f;
+
+  letter-spacing: -1px;
+
+  user-select: none;
+}

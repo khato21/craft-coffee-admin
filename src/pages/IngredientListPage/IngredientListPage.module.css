@@ -1,0 +1,18 @@
+:root {
+  --actions-width: 180px;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr var(--actions-width);
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.header a {
+  justify-self: start;
+}

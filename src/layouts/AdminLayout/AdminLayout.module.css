@@ -1,0 +1,16 @@
+.container {
+  min-height: 100vh;
+  background: #d6bea8;
+}
+
+.content {
+  display: flex;
+}
+
+.main {
+  flex: 1;
+  padding: 32px;
+  overflow: auto;
+
+  background: #d6bea8;
+}

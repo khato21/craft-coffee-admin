@@ -1,0 +1,31 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+
+  margin-top: -14px;
+}
+
+.header h2 {
+  margin: 0;
+  margin-left: 10px;
+
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+
+  color: #1f1f1f;
+}
+
+.header > :last-child {
+  margin-left: auto;
+  margin-right: 18px;
+
+  /* ღილაკის ოპტიკური გასწორება სათაურთან */
+  transform: translateY(-2px);
+}

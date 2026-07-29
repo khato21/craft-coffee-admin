@@ -1,0 +1,29 @@
+.container {
+  width: 100%;
+
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  padding: 20px 20px 50px;
+}
+
+.header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 55px;
+}
+
+.header h1 {
+  margin: 0;
+
+  color: #2f241f;
+
+  font-size: 40px;
+
+  font-weight: 700;
+}
