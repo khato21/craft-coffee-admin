@@ -13,6 +13,7 @@ export const createCoffee = ({
   image,
   country,
   caffeine,
+  totalPrice,
 }) => {
   return apiClient("/api/v1/resource/coffees", {
     method: "POST",
@@ -25,6 +26,7 @@ export const createCoffee = ({
           image,
           country,
           caffeine,
+          totalPrice,
         },
       ],
     }),
@@ -45,6 +47,7 @@ export const updateCoffee = ({
   image,
   country,
   caffeine,
+  totalPrice,
 }) => {
   return apiClient(`/api/v1/resource/coffees/${id}`, {
     method: "PUT",
@@ -56,6 +59,7 @@ export const updateCoffee = ({
         image,
         country,
         caffeine,
+        totalPrice,
       },
     }),
   });

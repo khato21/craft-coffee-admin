@@ -8,6 +8,7 @@ import NotFoundMessage from "../../components/NotFoundMessage/NotFoundMessage";
 
 import { CoffeeContext } from "../../context/CoffeeContext";
 import { IngredientContext } from "../../context/IngredientContext";
+import { calculateCoffeePrice } from "../../utils/priceUtils";
 
 const UpdateCoffeePage = () => {
   const { id } = useParams();
@@ -118,14 +119,17 @@ const UpdateCoffeePage = () => {
       return;
     }
 
+    const ingredientIds = selectedIngredients.map((item) => item.value);
+
     await updateCoffee({
       id,
       title,
-      ingredients: selectedIngredients.map((item) => item.value),
+      ingredients: ingredientIds,
       description,
       image,
       country,
       caffeine: numericCaffeine,
+      totalPrice: calculateCoffeePrice(ingredientIds, ingredients),
     });
 
     navigate("/coffees");

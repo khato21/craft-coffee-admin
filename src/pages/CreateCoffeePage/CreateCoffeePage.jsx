@@ -7,6 +7,7 @@ import Input from "../../components/Input/Input";
 
 import { CoffeeContext } from "../../context/CoffeeContext";
 import { IngredientContext } from "../../context/IngredientContext";
+import { calculateCoffeePrice } from "../../utils/priceUtils";
 
 const CreateCoffeePage = () => {
   const { addCoffee } = useContext(CoffeeContext);
@@ -73,13 +74,16 @@ const CreateCoffeePage = () => {
       return;
     }
 
+    const ingredientIds = selectedIngredients.map((item) => item.value);
+
     await addCoffee({
       title,
-      ingredients: selectedIngredients.map((item) => item.value),
+      ingredients: ingredientIds,
       description,
       image,
       country,
       caffeine: numericCaffeine,
+      totalPrice: calculateCoffeePrice(ingredientIds, ingredients),
     });
 
     navigate("/coffees");
