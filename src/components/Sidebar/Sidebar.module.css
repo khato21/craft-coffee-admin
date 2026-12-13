@@ -1,0 +1,98 @@
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+
+  padding: 16px;
+
+  background: #2f241f;
+
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-top-right-radius: 20px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 24px;
+
+  margin-top: 70px;
+}
+
+/* საერთო სტილი */
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 170px;
+  height: 42px;
+
+  padding: 0;
+
+  text-decoration: none;
+
+  font-size: 19px;
+  font-weight: 600;
+
+  border-radius: 10px;
+
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease,
+    border-color 0.28s ease,
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+/* არააქტიური - იღებს ძველი hover-ის სტილს */
+
+.inactiveLink {
+  background: #6b4a38;
+  color: #f5eee6;
+  border: 1px solid #e8dbc9;
+}
+
+/* არააქტიური hover - იღებს ძველი default-ის სტილს */
+
+.inactiveLink:hover {
+  background: #d6bea8;
+  color: #2f241f;
+  border-color: #e8dbc9;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* აქტიური - საერთოდ არ იცვლება */
+
+.activeLink {
+  background: #d6bea8;
+  color: #2f241f;
+  border: 1px solid #e8dbc9;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* აქტიურის hover */
+
+.activeLink:hover {
+  background: #d6bea8;
+  color: #2f241f;
+  border-color: #e8dbc9;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.sidebar a:focus,
+.sidebar a:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
