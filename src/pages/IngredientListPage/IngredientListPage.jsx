@@ -4,10 +4,22 @@ import { Link } from "react-router-dom";
 import Button from "../../components/Button/Button";
 import AdminTable from "../../components/AdminTable/AdminTable";
 import { IngredientContext } from "../../context/IngredientContext";
+import { CoffeeContext } from "../../context/CoffeeContext";
 
 const IngredientListPage = () => {
   const { ingredients, deleteIngredient, fetchIngredients } =
     useContext(IngredientContext);
+
+  const { recalculatePricesForIngredient } = useContext(CoffeeContext);
+
+  const handleDelete = async (ingredientId) => {
+    await deleteIngredient(ingredientId);
+
+    await recalculatePricesForIngredient(
+      ingredientId,
+      ingredients.filter((item) => item.id !== ingredientId),
+    );
+  };
 
   useEffect(() => {
     fetchIngredients();
@@ -56,10 +68,7 @@ const IngredientListPage = () => {
         <Button variant="info">Edit</Button>
       </Link>
 
-      <Button
-        variant="danger"
-        onClick={() => deleteIngredient(item.originalId)}
-      >
+      <Button variant="danger" onClick={() => handleDelete(item.originalId)}>
         Delete
       </Button>
     </>

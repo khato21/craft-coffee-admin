@@ -6,10 +6,11 @@ The customer-facing shop: [craft-coffee-shop](https://github.com/khato21/craft-c
 
 ## Features
 
-- **Coffees:** list, create, update and delete coffees, including their ingredients, country, caffeine level and image.
+- **Coffees:** a table to list, create, update and delete coffees, including their ingredients, country, caffeine level and image.
 - **Ingredients:** list, create, update and delete ingredients with price, strength and flavor.
+- **Coffee prices:** each coffee's price (2 GEL + its ingredients) is calculated on save and stored as `totalPrice`, shown in the coffees table. When an ingredient's price changes or it is deleted, the prices of all coffees that contain it are recalculated automatically.
 - **Ingredient picker:** a searchable multi-select (react-select) for choosing a coffee's ingredients.
-- **Admin layout:** sidebar navigation, coffee cards and an ingredients table.
+- **Admin layout:** sidebar navigation and tables for coffees and ingredients.
 - **Error handling:** "not found" messages for invalid IDs.
 
 ## Architecture
