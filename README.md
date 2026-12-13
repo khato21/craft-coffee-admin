@@ -33,3 +33,13 @@ npm install
 cp .env.example .env   # then add your VITE_BYPASS_TOKEN
 npm run dev
 ```
+
+### Sample data
+
+With the API running and the database empty, one command adds 6 ingredients and 6 coffees (with their `totalPrice`):
+
+```bash
+npm run seed
+```
+
+The script stops if the database already has data; `npm run seed -- --force` adds the sample data anyway. It needs Node.js 20.6 or newer.

@@ -1,9 +1,18 @@
 import apiClient from "../api/apiClient";
 
-export const getCoffees = () => {
-  return apiClient("/api/v1/resource/coffees", {
+// The course API returns a paginated object ({ data, metaData }) with 10 items
+// per page by default. We ask for a large page and return the plain list.
+const LIST_QUERY = "?pageSize=1000";
+
+const toList = (response) =>
+  Array.isArray(response) ? response : response?.data || [];
+
+export const getCoffees = async () => {
+  const response = await apiClient(`/api/v1/resource/coffees${LIST_QUERY}`, {
     method: "GET",
   });
+
+  return toList(response);
 };
 
 export const createCoffee = ({
