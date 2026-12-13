@@ -26,10 +26,14 @@ const CoffeeProvider = ({ children }) => {
     }
   };
 
+  // After every change we ask the server for the fresh list, instead of
+  // gluing the POST response into state by hand: the API answers POST with a
+  // different shape than GET, so a hand-glued item breaks the table until
+  // the page is refreshed.
   const addCoffee = async (coffee) => {
-    const response = await createCoffee(coffee);
+    await createCoffee(coffee);
 
-    setCoffees((prev) => [...prev, response]);
+    await fetchCoffees();
   };
 
   const deleteCoffee = async (id) => {

@@ -25,10 +25,12 @@ const IngredientProvider = ({ children }) => {
     }
   };
 
+  // After every change we ask the server for the fresh list (see the note
+  // in CoffeeContext): the POST/PUT responses don't look like GET items.
   const addIngredient = async (ingredient) => {
-    const response = await createIngredient(ingredient);
+    await createIngredient(ingredient);
 
-    setIngredients((prev) => [...prev, response]);
+    await fetchIngredients();
   };
 
   const deleteIngredient = async (id) => {
@@ -38,11 +40,9 @@ const IngredientProvider = ({ children }) => {
   };
 
   const updateIngredient = async (ingredient) => {
-    const response = await updateIngredientService(ingredient);
+    await updateIngredientService(ingredient);
 
-    setIngredients((prev) =>
-      prev.map((item) => (item.id === ingredient.id ? response : item)),
-    );
+    await fetchIngredients();
   };
 
   return (
