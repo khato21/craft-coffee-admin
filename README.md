@@ -1,18 +1,34 @@
-# React + Vite
+# Craft Coffee Admin
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The admin panel for Craft Coffee, a Skillwill React course group project. Staff manage the coffees and ingredients that the shop shows to customers.
 
-Currently, two official plugins are available:
+The customer-facing shop: [craft-coffee-shop](https://github.com/khato21/craft-coffee-shop)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Coffees:** list, create, update and delete coffees, including their ingredients, country, caffeine level and image.
+- **Ingredients:** list, create, update and delete ingredients with price, strength and flavor.
+- **Ingredient picker:** a searchable multi-select (react-select) for choosing a coffee's ingredients.
+- **Admin layout:** sidebar navigation, coffee cards and an ingredients table.
+- **Error handling:** "not found" messages for invalid IDs.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Architecture
 
-## Expanding the Oxlint configuration
+- **`api/apiClient.js`:** one place for what every request shares: headers, the access token and error handling.
+- **`services/`:** one file per resource (`coffeeService`, `ingredientService`).
+- **`context/`:** separate providers for coffees and ingredients.
+- **Components and pages:** each in its own folder with a matching CSS Module.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-# craft-coffee-admin
-Admin Panel for Craft Coffee Shop
+## Tech stack
+
+React 19, React Router, Context API, react-select, CSS Modules, lucide-react, Vite, Oxlint, Prettier.
+
+## Getting started
+
+The app expects the course API running on `http://localhost:8080` (proxied by Vite).
+
+```bash
+npm install
+cp .env.example .env   # then add your VITE_BYPASS_TOKEN
+npm run dev
+```

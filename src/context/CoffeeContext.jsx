@@ -19,8 +19,6 @@ const CoffeeProvider = ({ children }) => {
     try {
       const response = await getCoffees();
 
-      console.log("COFFEE RESPONSE:", response);
-
       setCoffees(response || []);
     } finally {
       setLoading(false);

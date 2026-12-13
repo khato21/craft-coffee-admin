@@ -19,8 +19,6 @@ const IngredientProvider = ({ children }) => {
     try {
       const response = await getIngredients();
 
-      console.log("INGREDIENT RESPONSE:", response);
-
       setIngredients(response || []);
     } finally {
       setLoading(false);
