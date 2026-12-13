@@ -9,5 +9,6 @@ export const calculateCoffeePrice = (
     .filter((ingredient) => ingredientIds.includes(ingredient.id))
     .reduce((total, ingredient) => total + Number(ingredient.data.price), 0);
 
-  return BASE_COFFEE_PRICE + ingredientsPrice;
+  // Rounded to tetri, so 7.7 never shows up as 7.699999.
+  return Math.round((BASE_COFFEE_PRICE + ingredientsPrice) * 100) / 100;
 };
