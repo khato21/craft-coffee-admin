@@ -6,6 +6,7 @@ import {
   deleteCoffee as deleteCoffeeService,
   updateCoffee as updateCoffeeService,
 } from "../services/coffeeService";
+import { calculateCoffeePrice } from "../utils/priceUtils";
 
 export const CoffeeContext = createContext();
 
@@ -43,6 +44,35 @@ const CoffeeProvider = ({ children }) => {
     await fetchCoffees();
   };
 
+  // When an ingredient's price changes (or it is deleted), every coffee that
+  // contains it gets its saved totalPrice recalculated, so the shop never
+  // shows an outdated price.
+  const recalculatePricesForIngredient = async (
+    ingredientId,
+    allIngredients,
+  ) => {
+    const latestCoffees = (await getCoffees()) || [];
+
+    const affectedCoffees = latestCoffees.filter((coffee) =>
+      coffee.data?.ingredients?.includes(ingredientId),
+    );
+
+    await Promise.all(
+      affectedCoffees.map((coffee) =>
+        updateCoffeeService({
+          id: coffee.id,
+          ...coffee.data,
+          totalPrice: calculateCoffeePrice(
+            coffee.data.ingredients,
+            allIngredients,
+          ),
+        }),
+      ),
+    );
+
+    await fetchCoffees();
+  };
+
   return (
     <CoffeeContext.Provider
       value={{
@@ -52,6 +82,7 @@ const CoffeeProvider = ({ children }) => {
         addCoffee,
         deleteCoffee,
         updateCoffee,
+        recalculatePricesForIngredient,
       }}
     >
       {children}

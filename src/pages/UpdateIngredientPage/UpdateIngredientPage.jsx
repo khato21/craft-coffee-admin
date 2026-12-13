@@ -6,6 +6,7 @@ import Input from "../../components/Input/Input";
 import NotFoundMessage from "../../components/NotFoundMessage/NotFoundMessage";
 
 import { IngredientContext } from "../../context/IngredientContext";
+import { CoffeeContext } from "../../context/CoffeeContext";
 
 const UpdateIngredientPage = () => {
   const { id } = useParams();
@@ -13,6 +14,8 @@ const UpdateIngredientPage = () => {
 
   const { ingredients, loading, updateIngredient, fetchIngredients } =
     useContext(IngredientContext);
+
+  const { recalculatePricesForIngredient } = useContext(CoffeeContext);
 
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
@@ -86,6 +89,20 @@ const UpdateIngredientPage = () => {
       strength,
       flavor,
     });
+
+    const previousPrice = Number(
+      ingredients.find((item) => item.id === id)?.data?.price,
+    );
+
+    if (previousPrice !== numericPrice) {
+      const updatedIngredients = ingredients.map((item) =>
+        item.id === id
+          ? { ...item, data: { ...item.data, price: numericPrice } }
+          : item,
+      );
+
+      await recalculatePricesForIngredient(id, updatedIngredients);
+    }
 
     await fetchIngredients();
 
